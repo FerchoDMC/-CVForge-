@@ -1,10 +1,10 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useCVStore } from './stores/useCVStore';
 import { useAIStore } from './stores/useAIStore';
-import { FileText, Shield, Cpu, Download, Upload, Plus, CheckCircle, Sparkles } from 'lucide-react';
+import { FileText, Shield, Cpu, Plus, CheckCircle, Sparkles } from 'lucide-react';
 
 export function App() {
-  const { currentCV, allCVs, isLoading, isSaving, lastSavedAt, loadCVs, createCV, updatePersonalInfo } = useCVStore();
+  const { currentCV, allCVs, isLoading, lastSavedAt, loadCVs, createCV, updatePersonalInfo } = useCVStore();
   const { config, isConnected } = useAIStore();
 
   useEffect(() => {
