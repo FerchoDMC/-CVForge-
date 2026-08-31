@@ -1,7 +1,8 @@
 import React from 'react';
 import { useCVStore } from '../../stores/useCVStore';
 import { Input } from '../../components/ui/Input';
-import { User, Mail, Phone, MapPin, Linkedin, Github, Globe, Briefcase, Camera } from 'lucide-react';
+import { User, Mail, Phone, MapPin, Globe, Briefcase, Camera } from 'lucide-react';
+import { LinkedInIcon, GitHubIcon } from '../../components/ui/SocialIcons';
 
 export const PersonalSection: React.FC = () => {
   const { currentCV, updatePersonalInfo } = useCVStore();
@@ -120,7 +121,7 @@ export const PersonalSection: React.FC = () => {
           value={info.linkedIn || ''}
           onChange={(e) => updatePersonalInfo({ linkedIn: e.target.value })}
           placeholder="linkedin.com/in/juanperez"
-          icon={<Linkedin className="w-4 h-4" />}
+          icon={<LinkedInIcon className="w-4 h-4 text-slate-400" />}
         />
 
         <Input
@@ -128,7 +129,7 @@ export const PersonalSection: React.FC = () => {
           value={info.gitHub || ''}
           onChange={(e) => updatePersonalInfo({ gitHub: e.target.value })}
           placeholder="github.com/juanperez"
-          icon={<Github className="w-4 h-4" />}
+          icon={<GitHubIcon className="w-4 h-4 text-slate-400" />}
         />
 
         <Input

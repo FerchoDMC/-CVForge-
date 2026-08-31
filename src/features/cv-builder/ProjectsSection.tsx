@@ -4,7 +4,8 @@ import type { Project } from '../../models/cv';
 import { Input } from '../../components/ui/Input';
 import { Textarea } from '../../components/ui/Textarea';
 import { Button } from '../../components/ui/Button';
-import { Code, Plus, Trash2, Edit2, Globe, Github, Check } from 'lucide-react';
+import { Code, Plus, Trash2, Edit2, Globe, Check } from 'lucide-react';
+import { GitHubIcon } from '../../components/ui/SocialIcons';
 
 export const ProjectsSection: React.FC = () => {
   const { currentCV, addProject, updateProject, removeProject } = useCVStore();
@@ -103,7 +104,7 @@ export const ProjectsSection: React.FC = () => {
             value={form.repository}
             onChange={(e) => setForm({ ...form, repository: e.target.value })}
             placeholder="https://github.com/usuario/proyecto"
-            icon={<Github className="w-4 h-4" />}
+            icon={<GitHubIcon className="w-4 h-4 text-slate-400" />}
           />
         </div>
 
