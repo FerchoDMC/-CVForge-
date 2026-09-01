@@ -5,7 +5,8 @@ import { extractTextFromPDFBlob } from '../../services/pdf/pdfParser';
 import { parseCertificateTextHeuristic } from '../../services/extraction/certificateParser';
 import { CertificateReviewModal } from './CertificateReviewModal';
 import { Badge } from '../../components/ui/Badge';
-import { Award, Upload, FileText, Trash2, Edit2, ShieldCheck, CheckCircle, AlertTriangle } from 'lucide-react';
+import { Button } from '../../components/ui/Button';
+import { Award, Upload, FileText, Trash2, ShieldCheck, CheckCircle, AlertTriangle, Plus } from 'lucide-react';
 
 export const CertificatesSection: React.FC = () => {
   const { currentCV, addCertification, removeCertification } = useCVStore();
@@ -16,14 +17,16 @@ export const CertificatesSection: React.FC = () => {
   const [extractedCandidate, setExtractedCandidate] = useState<Partial<Certification> | null>(null);
   const [candidateConfidence, setCandidateConfidence] = useState<number>(0);
   const [dragActive, setDragActive] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const processFile = async (file: File) => {
     if (!file || file.type !== 'application/pdf') {
-      alert('Por favor selecciona un archivo PDF válido.');
+      setErrorMessage('Por favor selecciona un archivo PDF válido.');
       return;
     }
 
     setIsProcessing(true);
+    setErrorMessage(null);
     try {
       const extractedText = await extractTextFromPDFBlob(file);
       const result = parseCertificateTextHeuristic(extractedText);
@@ -39,12 +42,28 @@ export const CertificatesSection: React.FC = () => {
       });
       setCandidateConfidence(result.confidence);
       setReviewModalOpen(true);
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
-      alert('Error al extraer el texto del certificado PDF.');
+      setErrorMessage(
+        err?.message || 'Ocurrió un error al intentar extraer el texto del certificado PDF.'
+      );
     } finally {
       setIsProcessing(false);
     }
+  };
+
+  const handleManualAdd = () => {
+    setExtractedCandidate({
+      title: '',
+      issuer: '',
+      recipient: '',
+      issueDate: '',
+      duration: '',
+      credentialId: '',
+      verificationUrl: '',
+    });
+    setCandidateConfidence(100);
+    setReviewModalOpen(true);
   };
 
   const handleDrop = (e: React.DragEvent) => {
@@ -73,6 +92,10 @@ export const CertificatesSection: React.FC = () => {
             Sube tus certificados en PDF para extraer e incorporar automáticamente sus datos
           </p>
         </div>
+
+        <Button size="sm" variant="secondary" onClick={handleManualAdd} icon={<Plus className="w-3.5 h-3.5" />}>
+          Agregar Manual
+        </Button>
       </div>
 
       {/* PDF Drag & Drop Upload Zone */}
@@ -113,6 +136,23 @@ export const CertificatesSection: React.FC = () => {
           />
         </label>
       </div>
+
+      {/* Error notification banner if any */}
+      {errorMessage && (
+        <div className="p-4 rounded-lg bg-rose-950/40 border border-rose-800/60 flex items-start gap-3">
+          <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+          <div className="flex-1 text-xs text-rose-200">
+            <span className="font-semibold block text-rose-300">Error al procesar el archivo:</span>
+            {errorMessage}
+          </div>
+          <button
+            onClick={() => setErrorMessage(null)}
+            className="text-xs text-rose-400 hover:text-rose-200 cursor-pointer font-bold"
+          >
+            ×
+          </button>
+        </div>
+      )}
 
       {/* Review Modal */}
       {extractedCandidate && (

@@ -1,14 +1,19 @@
 import * as pdfjsLib from 'pdfjs-dist';
+import pdfWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 
-// Configure CDN worker for PDF.js text rendering worker in browser
-if (typeof window !== 'undefined' && pdfjsLib.GlobalWorkerOptions) {
-  pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version || '3.11.174'}/pdf.worker.min.js`;
+// Configure local Vite worker bundle for 100% offline, local-first execution
+if (typeof window !== 'undefined') {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
 }
 
 export async function extractTextFromPDFBlob(blob: Blob): Promise<string> {
   try {
     const arrayBuffer = await blob.arrayBuffer();
-    const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer) });
+    const loadingTask = pdfjsLib.getDocument({
+      data: new Uint8Array(arrayBuffer),
+      useSystemFonts: true,
+    });
+
     const pdf = await loadingTask.promise;
     let extractedLines: string[] = [];
 
@@ -17,13 +22,26 @@ export async function extractTextFromPDFBlob(blob: Blob): Promise<string> {
       const textContent = await page.getTextContent();
       const pageText = textContent.items
         .map((item: any) => item.str)
+        .filter(Boolean)
         .join(' ');
-      extractedLines.push(pageText);
+      
+      if (pageText.trim()) {
+        extractedLines.push(pageText);
+      }
     }
 
-    return extractedLines.join('\n\n').trim();
-  } catch (err) {
-    console.error('Error extracting text from PDF:', err);
-    throw new Error('No se pudo leer el contenido de texto del documento PDF.');
+    const fullText = extractedLines.join('\n\n').trim();
+    if (!fullText) {
+      throw new Error(
+        'El archivo PDF no contiene texto legible (posiblemente sea una imagen escaneada). Puedes ingresar los datos del certificado manualmente.'
+      );
+    }
+
+    return fullText;
+  } catch (err: any) {
+    console.error('Error al extraer texto del PDF:', err);
+    throw new Error(
+      err?.message || 'Ocurrió un error al procesar el archivo PDF. Verifica que sea un documento válido.'
+    );
   }
 }
