@@ -42,11 +42,10 @@ export const CertificatesSection: React.FC = () => {
       });
       setCandidateConfidence(result.confidence);
       setReviewModalOpen(true);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      setErrorMessage(
-        err?.message || 'Ocurrió un error al intentar extraer el texto del certificado PDF.'
-      );
+      const msg = err instanceof Error ? err.message : 'Ocurrió un error al intentar extraer el texto del certificado PDF.';
+      setErrorMessage(msg);
     } finally {
       setIsProcessing(false);
     }

@@ -38,7 +38,7 @@ export const CVPreviewPanel: React.FC<CVPreviewPanelProps> = ({ cv }) => {
         ? `${cv.personalInfo.fullName.replace(/\s+/g, '_')}_CV.pdf`
         : 'CVForge_Resume.pdf';
       await exportCVToPDF('cv-preview-render-area', sanitizedName);
-    } catch (err) {
+    } catch (_err) {
       alert('Ocurrió un error al descargar el PDF.');
     } finally {
       setIsExporting(false);

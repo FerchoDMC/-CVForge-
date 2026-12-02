@@ -43,6 +43,6 @@ export async function exportCVToPDF(elementId: string, filename = 'cv.pdf'): Pro
     pdf.save(filename);
   } catch (err) {
     console.error('Error generating PDF export:', err);
-    throw new Error('No se pudo generar el archivo PDF.');
+    throw new Error('No se pudo generar el archivo PDF.', { cause: err });
   }
 }

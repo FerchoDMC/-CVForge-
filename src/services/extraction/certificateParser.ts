@@ -8,7 +8,7 @@ export function parseCertificateTextHeuristic(text: string): CertificationExtrac
   let issuer: string | null = null;
   let recipient: string | null = null;
   let issueDate: string | null = null;
-  let expirationDate: string | null = null;
+  const expirationDate: string | null = null;
   let duration: string | null = null;
   let credentialId: string | null = null;
   let verificationUrl: string | null = null;

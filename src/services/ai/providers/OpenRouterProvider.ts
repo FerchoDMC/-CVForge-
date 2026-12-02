@@ -2,7 +2,7 @@ import { OpenAIProvider } from './OpenAIProvider';
 import type { AIConfig } from '../../../models/ai';
 
 export class OpenRouterProvider extends OpenAIProvider {
-  override id: 'openrouter' = 'openrouter';
+  override readonly id = 'openrouter' as const;
   override name = 'OpenRouter';
 
   private override getBaseUrl(config: AIConfig): string {

@@ -11,4 +11,4 @@ export default defineConfig({
     setupFiles: './src/test/setup.ts',
     fileParallelism: false,
   },
-} as any);
+} as Record<string, unknown>);

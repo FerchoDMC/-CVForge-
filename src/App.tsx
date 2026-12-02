@@ -25,7 +25,6 @@ import {
   Code,
   Wrench,
   Award,
-  Sparkles,
   FileJson,
 } from 'lucide-react';
 

@@ -15,13 +15,13 @@ export async function extractTextFromPDFBlob(blob: Blob): Promise<string> {
     });
 
     const pdf = await loadingTask.promise;
-    let extractedLines: string[] = [];
+    const extractedLines: string[] = [];
 
     for (let i = 1; i <= pdf.numPages; i++) {
       const page = await pdf.getPage(i);
       const textContent = await page.getTextContent();
       const pageText = textContent.items
-        .map((item: any) => item.str)
+        .map((item: { str?: string }) => item.str)
         .filter(Boolean)
         .join(' ');
       
@@ -38,10 +38,9 @@ export async function extractTextFromPDFBlob(blob: Blob): Promise<string> {
     }
 
     return fullText;
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('Error al extraer texto del PDF:', err);
-    throw new Error(
-      err?.message || 'Ocurrió un error al procesar el archivo PDF. Verifica que sea un documento válido.'
-    );
+    const msg = err instanceof Error ? err.message : 'Ocurrió un error al procesar el archivo PDF. Verifica que sea un documento válido.';
+    throw new Error(msg, { cause: err });
   }
 }

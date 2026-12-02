@@ -2,7 +2,7 @@ import type { AIProvider, AIConfig, CertificationExtractionResult, JobMatchResul
 import type { CVProfile } from '../../../models/cv';
 
 export class OpenAIProvider implements AIProvider {
-  id: 'openai' = 'openai';
+  readonly id = 'openai' as const;
   name = 'OpenAI';
 
   private getBaseUrl(config: AIConfig): string {

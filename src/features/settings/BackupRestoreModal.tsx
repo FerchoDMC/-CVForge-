@@ -39,7 +39,7 @@ export const BackupRestoreModal: React.FC<BackupRestoreModalProps> = ({ isOpen, 
         await importCV(parsed);
         alert('CV importado exitosamente.');
         onClose();
-      } catch (err) {
+      } catch (_err) {
         alert('Error al importar el archivo JSON.');
       }
     };

@@ -24,8 +24,9 @@ export const AISettingsModal: React.FC<AISettingsModalProps> = ({ isOpen, onClos
       if (ok) {
         setConnectedStatus(true, null);
       }
-    } catch (err: any) {
-      setConnectedStatus(false, err?.message || 'Error al conectar con el proveedor de IA.');
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Error al conectar con el proveedor de IA.';
+      setConnectedStatus(false, msg);
     } finally {
       setTesting(false);
     }

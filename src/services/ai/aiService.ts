@@ -1,4 +1,4 @@
-import type { AIProvider, AIConfig, AIProviderId } from '../../models/ai';
+import type { AIProvider, AIProviderId } from '../../models/ai';
 import { OpenAIProvider } from './providers/OpenAIProvider';
 import { OpenRouterProvider } from './providers/OpenRouterProvider';
 
